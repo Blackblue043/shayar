@@ -11,6 +11,7 @@ def load_data():
         default_data = [
             {"author": "Mirza Ghalib", "text": "Dil-e-nadaan tujhe hua kya hai,\nAakhir is dard ki dava kya hai?", "tags": ["classical", "ishq"]},
             {"author": "Aman Axar", "text": "Kuch toh majbooriyaan rahi hongi,\nYoon koi bewafa nahi hota.", "tags": ["contemporary", "life"]}
+            {"author": "Faiz Ahmad Faiz", "text": "Dil na-umid to nahin nakaam hi to hai, \nLambi hai gham ki shaam magar shaam hi to hai.", "tags": ["patiencein the ice of sorrow", "hope"]}
         ]
         save_data(default_data)
         return default_data
