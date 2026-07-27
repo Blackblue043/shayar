@@ -1,4 +1,4 @@
- import random as r
+import random as r
 print("---***THE GAME OF CHANCE***---")
 print("  ---***GUESS THE WORD***---")
 w="1.THERE WILL BE 4 PLAYERS."
