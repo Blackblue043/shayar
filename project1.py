@@ -1,51 +1,99 @@
 import random as r
-print("---***THE GAME OF CHANCE***---")
-print("  ---***GUESS THE WORD***---")
-w="1.THERE WILL BE 4 PLAYERS."
-u="2.EACH PLAYER WILL GET 6 CHANCES."
-v="3.IF THE SCORE GENERATED WILL BE 8 THEN YOU WILL BE OUT."
-p="4.NORMAL PONTS WILL BE: 1,2,3,4,6. "
-q="5.THE ARE TWO BONUS POINT 1 AND 2,\n WHICH ARE COMBINED WITH YOUR SCORE.\n6:THE COMBINED SCORRE W>
-print("RULES:",w,u,v,p,q,sep="\n")
-a=[]
-y={}
-m=[]
-for i in range(1,5):#names
-    b=input(f"ENTER THE NAME OF THE PLAYER WHO WILL PLAY AS {i}: ")
-    s=b.upper()
-    a.append(s)
-#process
-for i in range(4):
-    X=input("ENTER 1 TO PLAY: ")
-    if X!="1":
-        print("---***GO BACK TO NURSERY AND LEARN TO UNDERSTAND INSTRUCTION***---")
+
+print("=" * 60)
+print("              🎲 THE GAME OF CHANCE 🎲")
+print("=" * 60)
+
+print("""
+RULES
+------------------------------------------------------------
+1. There will be 4 players.
+2. Each player gets 6 chances.
+3. If the generated score is 8, the player is OUT.
+4. Normal Scores : 0, 1, 2, 3, 4, 6
+5. Bonus Scores :
+      5 = 4 Normal + 1 Bonus
+      7 = 6 Normal + 1 Bonus
+6. Highest total score wins.
+------------------------------------------------------------
+""")
+
+a = []
+b = {}
+
+# Player Names
+for i in range(1, 5):
+    n = input(f"Enter the name of Player {i}: ").upper()
+    a.append(n)
+
+print("\n" + "=" * 60)
+print("                LET THE GAME BEGIN!")
+print("=" * 60)
+
+# Game
+for i in a:
+
+    x = input(f"\n{i}, Enter 1 to play: ")
+
+    if x != "1":
+        print("Invalid Input! Turn Skipped.")
+        b[i] = 0
         continue
-    e=[]
-    for j in range(6):
-        z=r.randrange(0,9)
-        if j==0:
-            b=input(f"{a[i]}, ENTER TO GET YOUR FIRST SCORE: ")
-        else:
-            input("PRESS ENTER")
-        if z==0:
-            print("YOUR SCORRE IS 0. BETTER LUCK NEXT TIME")
-        elif z<5:
-            print(f"YOU SCORED {z} POINTS.")
-        elif z==8:
-            print("YOU ARE OUT. THE GENTERATED SCORE IS 8.\n BETTER LUCK NEXT TIME.")
+
+    t = 0
+
+    print("-" * 50)
+
+    for j in range(1, 7):
+
+        input(f"Chance {j} - Press ENTER to continue...")
+
+        s = r.randint(0, 8)
+
+        print(f"\nGenerated Score : {s}")
+
+        if s == 8:
+            print("❌ You are OUT!")
             break
-        elif z==7:
-                print("CONGRATS YOU SCORED 7 POINTS. 6 NORMAL AND 1 BONUS.")
-        elif z==5:
-            print("CONGRATS YOU SCORED 5 POINTS, 4 NORMAL AND 1 BONUS ")
-        elif z==6:
-            print("CONGRATS YOU SCORED 6 POINTS.")
-        e.append(z)
-    f=sum(e)
-    y[a[i]]=f
-for i in range(1,5):
-    if y!=False:
-        x=max(y)
-        print(f"POSITION {i}:{x} WITH {y[x]} POINTS.")
-        del y[x]
-print("---***THANKS FOR PLAYING***---")
+
+        elif s == 0:
+            print("No points this time.")
+
+        elif s == 5:
+            print("🎉 Bonus! 4 Normal + 1 Bonus")
+
+        elif s == 6:
+            print("Excellent! You scored 6 points.")
+
+        elif s == 7:
+            print("🌟 Super Bonus! 6 Normal + 1 Bonus")
+
+        else:
+            print(f"You scored {s} points.")
+
+        t += s
+
+        print(f"Current Total : {t}")
+        print("-" * 40)
+
+    b[i] = t
+
+# Scoreboard
+print("\n")
+print("=" * 60)
+print("                 FINAL SCOREBOARD")
+print("=" * 60)
+
+c = sorted(b.items(), key=lambda x: x[1], reverse=True)
+
+p = 1
+
+for i, j in c:
+    print(f"{p}. {i:<20} {j} Points")
+    p += 1
+
+print("=" * 60)
+print(f"🏆 WINNER : {c[0][0]} ({c[0][1]} Points)")
+print("=" * 60)
+
+print("\n🎉 THANK YOU FOR PLAYING! 🎉")
